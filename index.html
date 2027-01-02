@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Surprise for My SweetHeart</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Custom Page / Step Transition Loading Screen -->
+    <div class="loader-overlay hidden" id="page-loader" aria-live="polite" aria-busy="true">
+        <div class="loader-card">
+            <div class="loader-spinner" aria-hidden="true"></div>
+            <p class="loader-text" id="loader-text">Loading surprise...</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- 1. Lock Screen / Keypad Section -->
+
+        <div class="card" id="lock-screen">
+            <div class="lock-icon">🔒</div>
+            <h2>Unlock Your Surprise</h2>
+            <p class="subtitle">Enter the secret 4-digit passcode, Sweetyy!</p>
+            <p class="subtitle">unforgetable day in your life</p>
+
+            <!-- Passcode Dots -->
+            <div class="dots" id="dots-container">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+
+            <div class="lock-photos">
+                <div class="photo-card left-card">
+                    <img src="photos\img1.jpg" alt="Kehan photo 1">
+                    <span>Best Day ✨</span>
+                </div>
+                <div class="photo-card right-card">
+                    <img src="photos\img3.jpg" alt="Kehan photo 2">
+                    <span>Good Vibes 💖</span>
+                </div>
+            </div>
+
+            <!-- Error Message -->
+            <p class="error-msg" id="error-msg"></p>
+
+            <!-- Keypad -->
+            <div class="keypad">
+                <button class="key" onclick="enterDigit('1')">1</button>
+                <button class="key" onclick="enterDigit('2')">2</button>
+                <button class="key" onclick="enterDigit('3')">3</button>
+                <button class="key" onclick="enterDigit('4')">4</button>
+                <button class="key" onclick="enterDigit('5')">5</button>
+                <button class="key" onclick="enterDigit('6')">6</button>
+                <button class="key" onclick="enterDigit('7')">7</button>
+                <button class="key" onclick="enterDigit('8')">8</button>
+                <button class="key" onclick="enterDigit('9')">9</button>
+                <button class="key action-key" onclick="clearCode()">C</button>
+                <button class="key" onclick="enterDigit('0')">0</button>
+                <button class="key action-key" onclick="deleteDigit()">⌫</button>
+            </div>
+        </div>
+
+
+        
+
+        <!-- 2. Pop-up Window (After unlocking) -->
+        <div class="card hidden" id="popup-screen">
+            <div class="window-header">
+                <span class="win-dot red"></span>
+                <span class="win-dot yellow"></span>
+                <span class="win-dot green"></span>
+            </div>
+            <div class="popup-content">
+                <div class="emoji">🎁✨</div>
+                <h2>I made a little surprise for you!</h2>
+                <p>Are you ready to see it, <strong>Sweety</strong>?</p>
+                <div class="btn-group">
+                    <button class="btn yes-btn" onclick="showSurprise()">YES, SHOW ME!</button>
+                    <button class="btn nope-btn" id="nope-btn" onmouseover="moveNopeButton()" onclick="moveNopeButton()">NOPE</button>
+                </div>
+            </div>
+
+            <br>
+
+            <div class="lock-photos">
+                <div class="photo-card left-card">
+                    <img src="photos\img3.jpg" alt="Kehan photo 1">
+                    <span>Best Day ✨</span>
+                </div>
+                <div class="photo-card right-card">
+                    <img src="photos\img4.jpg" alt="Kehan photo 2">
+                    <span>Good Vibes 💖</span>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- 3. Final Birthday Message -->
+        <div class="card hidden" id="surprise-screen">
+           <div class="cake-wrapper" aria-hidden="true">
+                <div class="cake">
+                    <div class="plate"></div>
+                    <div class="layer layer-bottom"></div>
+                    <div class="layer layer-middle"></div>
+                    <div class="layer layer-top"></div>
+                    <div class="icing"></div>
+                    <div class="drip drip1"></div>
+                    <div class="drip drip2"></div>
+                    <div class="drip drip3"></div>
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+                </div>
+            </div>
+            <h1 class="bday-title">Happy Birthday, SweetHeart!</h1>
+            <p class="bday-message">
+                Wishing you an amazing year ahead filled with happiness, success, and all the best things in life! Keep smiling and shining! 💖
+            </p>
+
+            <!-- Photo Album / Slideshow -->
+            <div class="album">
+                <div class="album-frame">
+                    <img id="album-img" src="img5.jpg" alt="Kehan memory 1">
+                    <button class="album-btn prev-btn" type="button" onclick="prevPhoto()" aria-label="Previous photo">‹</button>
+                    <button class="album-btn next-btn" type="button" onclick="nextPhoto()" aria-label="Next photo">›</button>
+                </div>
+                <p class="album-caption" id="album-caption">Memory 01</p>
+                <div class="album-dots" id="album-dots"></div>
+            </div>
+            
+            <audio id="bg-music" src="birthday.mp3" loop preload="auto"></audio>
+            <button class="btn music-btn" id="music-toggle" type="button" onclick="toggleMusic()">Music: ON 🔊</button>
+            
+            <button class="btn yes-btn" onclick="location.reload()">Lock Again 🔒</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

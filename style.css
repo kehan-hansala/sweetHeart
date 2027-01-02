@@ -1,0 +1,798 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #ffdde1 0%, #ee9ca7 100%);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: clamp(12px, 4vw, 28px);
+}
+
+.container {
+    width: 100%;
+    max-width: 420px;
+    padding: 0px;
+}
+
+img{
+    width: 100px;
+    height: 100px;
+}
+
+/*responsive*/
+
+.card {
+    padding: clamp(20px, 5vw, 30px) clamp(16px, 4.5vw, 26px);
+    border-radius: clamp(18px, 4vw, 25px);
+}
+
+h2 {
+    font-size: clamp(20px, 5.5vw, 25px);
+}
+
+.bday-title {
+    font-size: clamp(22px, 6.5vw, 30px);
+}
+
+.bday-message {
+    font-size: clamp(14px, 3.8vw, 16px);
+}
+
+.keypad {
+    gap: clamp(8px, 2.5vw, 12px);
+}
+
+.key {
+    padding: clamp(11px, 3.2vw, 16px);
+    font-size: clamp(17px, 4.5vw, 20px);
+    min-height: 48px;
+}
+
+.album-frame {
+    height: clamp(175px, 45vw, 240px);
+}
+
+.btn-group {
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.lock-photos {
+    gap: clamp(8px, 3vw, 14px);
+    flex-wrap: wrap;
+}
+
+.photo-card {
+    flex: 1 1 0;
+    min-width: 110px;
+    max-width: 150px;
+}
+
+.photo-card img {
+    height: clamp(78px, 24vw, 110px);
+}
+
+/*responsive*/
+.card {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    border-radius: 25px;
+    padding: 30px 25px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(238, 108, 129, 0.3);
+    transition: all 0.4s ease;
+    position: relative;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.lock-icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-family: 'Fredoka', sans-serif;
+    color: #d6336c;
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* Passcode Dots */
+.dots {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid #f06595;
+    background-color: transparent;
+    transition: all 0.2s ease;
+}
+
+.dot.filled {
+    background-color: #d6336c;
+    border-color: #d6336c;
+    transform: scale(1.1);
+}
+
+/* Error Message */
+.error-msg {
+    color: #e03131;
+    font-size: 13px;
+    height: 20px;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+/* Shake Animation for Wrong Code */
+.shake {
+    animation: shake 0.4s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+}
+
+/* Keypad */
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.key {
+    background: #fff0f6;
+    border: 2px solid #fcc2d7;
+    border-radius: 15px;
+    padding: 15px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #d6336c;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.key:hover {
+    background: #ffdeeb;
+    transform: translateY(-2px);
+}
+
+.key:active {
+    transform: scale(0.95);
+    background: #fcc2d7;
+}
+
+.action-key {
+    background: #f8f9fa;
+    border-color: #dee2e6;
+    color: #495057;
+}
+
+/* Popup Window Header */
+.window-header {
+    display: flex;
+    gap: 8px;
+    position: absolute;
+    top: 15px;
+    left: 20px;
+}
+
+.win-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.red { background: #ff5f56; }
+.yellow { background: #ffbd2e; }
+.green { background: #27c93f; }
+
+.popup-content {
+    margin-top: 20px;
+}
+
+.emoji {
+    font-size: 50px;
+    margin-bottom: 15px;
+}
+
+.btn-group {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+    position: relative;
+}
+
+.btn {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 15px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.yes-btn {
+    background: #d6336c;
+    color: white;
+    box-shadow: 0 5px 15px rgba(214, 51, 108, 0.4);
+}
+
+.yes-btn:hover {
+    background: #c2255c;
+    transform: scale(1.05);
+}
+
+.nope-btn {
+    background: #e9ecef;
+    color: #495057;
+    position: relative;
+}
+
+/* Final Birthday Card */
+.bday-title {
+    font-family: 'Fredoka', sans-serif;
+    color: #d6336c;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.bday-message {
+    color: #444;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* Photo Album */
+.album {
+    margin: 18px 0 22px;
+}
+
+.album-frame {
+    position: relative;
+    width: 100%;
+    height: 230px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #fff0f6;
+    border: 2px solid #fcc2d7;
+}
+
+.album-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.25s ease;
+}
+
+.album-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.88);
+    color: #d6336c;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.prev-btn { left: 10px; }
+.next-btn { right: 10px; }
+
+.album-caption {
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #777;
+}
+
+.album-dots {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 8px;
+}
+
+.album-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #fcc2d7;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.album-dot.active {
+    background: #d6336c;
+    transform: scale(1.25);
+}
+
+/* Lock Screen 2 Photo Cards */
+.lock-photos {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin: 0 0 18px;
+}
+
+.photo-card {
+    background: #fff;
+    padding: 6px 6px 10px;
+    border-radius: 12px;
+    width: 118px;
+    box-shadow: 0 8px 18px rgba(214, 51, 108, 0.18);
+    border: 1.5px solid #fcc2d7;
+    transition: transform 0.25s ease;
+}
+
+.photo-card img {
+    width: 100%;
+    height: 105px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.photo-card span {
+    font-size: 11px;
+    font-weight: 700;
+    color: #d6336c;
+    display: block;
+}
+
+.left-card {
+    transform: rotate(-4deg);
+}
+
+.right-card {
+    transform: rotate(4deg);
+}
+
+.photo-card:hover {
+    transform: rotate(0deg) scale(1.06);
+}
+
+/* Animated Birthday Cake */
+.cake-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 150px;
+    margin-bottom: 5px;
+}
+
+.cake {
+    position: relative;
+    width: 140px;
+    height: 120px;
+    animation: floatCake 2.5s ease-in-out infinite;
+}
+
+@keyframes floatCake {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+.plate {
+    position: absolute;
+    bottom: 0;
+    left: -10px;
+    width: 160px;
+    height: 14px;
+    background: #e9ecef;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.layer {
+    position: absolute;
+    left: 10px;
+    width: 120px;
+    height: 28px;
+    border-radius: 8px;
+}
+
+.layer-bottom {
+    bottom: 12px;
+    background: #f783ac;
+}
+
+.layer-middle {
+    bottom: 36px;
+    background: #ffdeeb;
+}
+
+.layer-top {
+    bottom: 60px;
+    background: #f06595;
+}
+
+.icing {
+    position: absolute;
+    bottom: 78px;
+    left: 10px;
+    width: 120px;
+    height: 16px;
+    background: #fff0f6;
+    border-radius: 10px 10px 6px 6px;
+}
+
+.drip {
+    position: absolute;
+    top: 38px;
+    background: #fff0f6;
+    border-radius: 0 0 10px 10px;
+}
+
+.drip1 { left: 22px; width: 12px; height: 18px; }
+.drip2 { left: 62px; width: 14px; height: 24px; }
+.drip3 { left: 104px; width: 12px; height: 16px; }
+
+/* Candle & Flickering Flame */
+.candle {
+    position: absolute;
+    bottom: 92px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 26px;
+    background: repeating-linear-gradient(
+        45deg,
+        #fff,
+        #fff 4px,
+        #74c0fc 4px,
+        #74c0fc 8px
+    );
+    border-radius: 3px;
+}
+
+.flame {
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 18px;
+    background: radial-gradient(circle at 50% 70%, #fff3bf 10%, #ffd43b 45%, #ff922b 85%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    box-shadow: 0 0 12px #ffd43b, 0 0 22px rgba(255, 146, 43, 0.7);
+    animation: flicker 0.18s infinite alternate ease-in-out;
+}
+
+@keyframes flicker {
+    0% {
+        transform: translateX(-50%) scale(1) rotate(-3deg);
+        opacity: 0.95;
+    }
+    100% {
+        transform: translateX(-50%) scale(1.12, 0.92) rotate(3deg);
+        opacity: 1;
+    }
+}
+
+/* Happy Birthday Title Animation */
+.bday-title {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 28px;
+    margin-bottom: 12px;
+    background: linear-gradient(90deg, #d6336c, #ff8787, #f76707, #d6336c);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shineText 3s linear infinite;
+}
+
+@keyframes shineText {
+    to { background-position: 200% center; }
+}
+
+/* Animated Birthday Cake */
+.cake-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 150px;
+    margin-bottom: 5px;
+}
+
+.cake {
+    position: relative;
+    width: 140px;
+    height: 120px;
+    animation: floatCake 2.5s ease-in-out infinite;
+}
+
+@keyframes floatCake {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+.plate {
+    position: absolute;
+    bottom: 0;
+    left: -10px;
+    width: 160px;
+    height: 14px;
+    background: #e9ecef;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.layer {
+    position: absolute;
+    left: 10px;
+    width: 120px;
+    height: 28px;
+    border-radius: 8px;
+}
+
+.layer-bottom {
+    bottom: 12px;
+    background: #f783ac;
+}
+
+.layer-middle {
+    bottom: 36px;
+    background: #ffdeeb;
+}
+
+.layer-top {
+    bottom: 60px;
+    background: #f06595;
+}
+
+.icing {
+    position: absolute;
+    bottom: 78px;
+    left: 10px;
+    width: 120px;
+    height: 16px;
+    background: #fff0f6;
+    border-radius: 10px 10px 6px 6px;
+}
+
+.drip {
+    position: absolute;
+    top: 38px;
+    background: #fff0f6;
+    border-radius: 0 0 10px 10px;
+}
+
+.drip1 { left: 22px; width: 12px; height: 18px; }
+.drip2 { left: 62px; width: 14px; height: 24px; }
+.drip3 { left: 104px; width: 12px; height: 16px; }
+
+/* Candle & Flickering Flame */
+.candle {
+    position: absolute;
+    bottom: 92px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 26px;
+    background: repeating-linear-gradient(
+        45deg,
+        #fff,
+        #fff 4px,
+        #74c0fc 4px,
+        #74c0fc 8px
+    );
+    border-radius: 3px;
+}
+
+.flame {
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 18px;
+    background: radial-gradient(circle at 50% 70%, #fff3bf 10%, #ffd43b 45%, #ff922b 85%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    box-shadow: 0 0 12px #ffd43b, 0 0 22px rgba(255, 146, 43, 0.7);
+    animation: flicker 0.18s infinite alternate ease-in-out;
+}
+
+@keyframes flicker {
+    0% {
+        transform: translateX(-50%) scale(1) rotate(-3deg);
+        opacity: 0.95;
+    }
+    100% {
+        transform: translateX(-50%) scale(1.12, 0.92) rotate(3deg);
+        opacity: 1;
+    }
+}
+
+/* Happy Birthday Title Animation */
+.bday-title {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 28px;
+    margin-bottom: 12px;
+    background: linear-gradient(90deg, #d6336c, #ff8787, #f76707, #d6336c);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shineText 3s linear infinite;
+}
+
+@keyframes shineText {
+    to { background-position: 200% center; }
+}
+
+/* Confetti Animation */
+.confetti-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 999;
+}
+
+.confetti-piece {
+    position: absolute;
+    top: -16px;
+    border-radius: 2px;
+    opacity: 0.95;
+    animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translate3d(0, -10px, 0) rotate(0deg);
+        opacity: 1;
+    }
+    85% {
+        opacity: 0.95;
+    }
+    100% {
+        transform: translate3d(var(--drift, 40px), 105vh, 0) rotate(var(--spin, 720deg));
+        opacity: 0;
+    }
+}
+
+@media (max-width: 380px) {
+    .dots {
+        gap: 10px;
+    }
+
+    .dot {
+        width: 14px;
+        height: 14px;
+    }
+
+    .album-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 19px;
+    }
+
+    .cake {
+        transform: scale(0.85);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cake,
+    .flame,
+    .bday-title,
+    .confetti-piece {
+        animation: none !important;
+    }
+}
+
+/* loading screen */
+/* Custom Transition Loading Screen */
+.loader-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(255, 221, 225, 0.72);
+    backdrop-filter: blur(10px);
+    opacity: 1;
+    transition: opacity 0.25s ease;
+}
+
+.loader-overlay.hidden {
+    display: none !important;
+    opacity: 0;
+}
+
+.loader-card {
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid #fcc2d7;
+    border-radius: 22px;
+    padding: 24px 30px;
+    text-align: center;
+    box-shadow: 0 14px 32px rgba(214, 51, 108, 0.22);
+    min-width: 210px;
+}
+
+.loader-spinner {
+    width: 44px;
+    height: 44px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    border: 4px solid #ffdeeb;
+    border-top-color: #d6336c;
+    animation: spinLoader 0.8s linear infinite;
+}
+
+@keyframes spinLoader {
+    to { transform: rotate(360deg); }
+}
+
+.loader-text {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 15px;
+    color: #d6336c;
+    letter-spacing: 0.2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loader-spinner {
+        animation: none;
+        border-top-color: #d6336c;
+    }
+}
+
+#surprise-screen:not(.hidden) .cake-wrapper {
+    animation: cakePop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes cakePop {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.music-btn {
+    background: #fff0f6;
+    color: #d6336c;
+    border: 2px solid #fcc2d7;
+    margin-left: 8px;
+}
+
